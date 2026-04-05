@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شهرزاد — حلويات فاخرة</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="notif" id="notif"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><span class="nav-gem">◆</span>شهرزاد</div>
+  <ul class="nav-links">
+    <li><a href="#cats">الحلويات</a></li>
+    <li><a href="#how">كيف تطلب</a></li>
+    <li><a href="#features">مميزاتنا</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openCart()">🛒 اطلب دلوقتي</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-deco c1"></div>
+  <div class="hero-deco c2"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-pill reveal left">✦ حلويات شرقية وغربية فاخرة ✦</div>
+      <h1 class="hero-h1 reveal left" style="transition-delay:.1s"><span class="brand">شهرزاد</span><br>لكل <span class="accent">حلاوة</span><br>حكاية</h1>
+      <p class="hero-sub reveal left" style="transition-delay:.2s">من قلب الحلويات الشرقية الأصيلة إلى أرقى المطابخ الغربية — كل قطعة بتُصنع بحب وتُقدَّم بفخر على باب بيتك</p>
+      <div class="hero-btns reveal left" style="transition-delay:.3s">
+        <a href="#cats" class="btn-pri">🍬 تصفح القائمة</a>
+        <button class="btn-sec" onclick="openCart()">🛒 اعمل أوردر</button>
+      </div>
+    </div>
+    <div class="hero-mosaic reveal right" style="transition-delay:.15s">
+      <div class="hm-card tall">
+        <img src="https://images.unsplash.com/photo-1528975604071-b4dc52a2d18c?w=500&q=80" alt="كنافة">
+        <div class="hm-label">كنافة فاخرة</div>
+      </div>
+      <div class="hm-card">
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500&q=80" alt="تورتة">
+        <div class="hm-label">تورتة شوكولاتة</div>
+      </div>
+      <div class="hm-card">
+        <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=500&q=80" alt="مكرون">
+        <div class="hm-label">مكرون فرنسي</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-waves"></div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat reveal scale"><div class="stat-n">+50</div><div class="stat-l">صنف حلوى</div></div>
+  <div class="stat reveal scale" style="transition-delay:.1s"><div class="stat-n">100%</div><div class="stat-l">طازج يومياً</div></div>
+  <div class="stat reveal scale" style="transition-delay:.2s"><div class="stat-n">+1000</div><div class="stat-l">عميل سعيد</div></div>
+  <div class="stat reveal scale" style="transition-delay:.3s"><div class="stat-n">24h</div><div class="stat-l">توصيل سريع</div></div>
+</div>
+
+<!-- CATEGORIES -->
+<section id="cats" class="cats-section">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-tag">✦ قائمة الحلويات ✦</div>
+      <h2 class="sec-h2">شرقي وغربي — <span>الكل عندنا</span></h2>
+      <div class="sec-line"></div>
+      <p class="sec-p">اختار صنفك المفضل وحدد الكمية اللي تناسبك — والأوردر يوصلك طازج</p>
+    </div>
+    <div class="cat-tabs reveal" style="transition-delay:.1s">
+      <button class="cat-tab active" onclick="filterCat('all',this)">🌟 الكل</button>
+      <button class="cat-tab" onclick="filterCat('sharqi',this)">🥮 شرقي</button>
+      <button class="cat-tab" onclick="filterCat('gharbi',this)">🎂 غربي</button>
+      <button class="cat-tab" onclick="filterCat('moathal',this)">🍪 معجنات</button>
+      <button class="cat-tab" onclick="filterCat('special',this)">⭐ طبق خاص</button>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="how-section">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-tag">✦ سهل وسريع ✦</div>
+      <h2 class="sec-h2">كيف <span>تطلب؟</span></h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="how-grid">
+      <div class="how-card reveal" style="transition-delay:0s"><div class="how-num">١</div><span class="how-icon">🔍</span><h4>اختار المنتج</h4><p>تصفح قائمتنا واختار الحلوى اللي تعجبك من الشرقي أو الغربي</p></div>
+      <div class="how-card reveal" style="transition-delay:.1s"><div class="how-num">٢</div><span class="how-icon">⚖️</span><h4>حدد الكمية</h4><p>اختار الوحدة (كيلو / طبق / قطع) والعدد اللي تحتاجه</p></div>
+      <div class="how-card reveal" style="transition-delay:.2s"><div class="how-num">٣</div><span class="how-icon">🛒</span><h4>أضف للسلة</h4><p>أضف كل اللي تريده في السلة وأدخل اسمك وعنوانك</p></div>
+      <div class="how-card reveal" style="transition-delay:.3s"><div class="how-num">٤</div><span class="how-icon">💬</span><h4>أرسل على واتساب</h4><p>اضغط زر واتساب وهيتبعت أوردرك مباشرة ونتواصل معاك فوراً</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="feat-section">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-tag">✦ لماذا شهرزاد ✦</div>
+      <h2 class="sec-h2">ليه تختارنا <span>يا فندم؟</span></h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card reveal" style="transition-delay:0s"><div class="feat-ico">👩‍🍳</div><div class="feat-txt"><h4>صنع بأيدي خبيرة</h4><p>كل قطعة تتحضر بحرفية من أمهر الحلوانيين بخبرة سنين</p></div></div>
+      <div class="feat-card reveal" style="transition-delay:.07s"><div class="feat-ico">🌿</div><div class="feat-txt"><h4>مكونات طبيعية 100%</h4><p>أجود الخامات بدون مواد حافظة أو نكهات صناعية</p></div></div>
+      <div class="feat-card reveal" style="transition-delay:.14s"><div class="feat-ico">📦</div><div class="feat-txt"><h4>تغليف أنيق فاخر</h4><p>هدية جاهزة التغليف تليق بأرقى المناسبات</p></div></div>
+      <div class="feat-card reveal" style="transition-delay:.21s"><div class="feat-ico">🚀</div><div class="feat-txt"><h4>توصيل فوري سريع</h4><p>وصلك طازج على أي عنوان في أسرع وقت</p></div></div>
+      <div class="feat-card reveal" style="transition-delay:.28s"><div class="feat-ico">💬</div><div class="feat-txt"><h4>طلب واتساب سهل</h4><p>أوردر بضغطة واحدة مباشرة على واتساب</p></div></div>
+      <div class="feat-card reveal" style="transition-delay:.35s"><div class="feat-ico">🎁</div><div class="feat-txt"><h4>مناسب لكل المناسبات</h4><p>أفراح، تهاني، عزومات، أعياد ميلاد وأكتر</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand reveal left">
+      <div class="f-logo">شهرزاد</div>
+      <p>من قلب الحلويات الشرقية الأصيلة إلى أرقى المطابخ الغربية — نوصل لك الحلاوة على باب بيتك</p>
+    </div>
+    <div class="footer-col reveal" style="transition-delay:.1s">
+      <h5>روابط سريعة</h5>
+      <ul><li><a href="#cats">قائمة الحلويات</a></li><li><a href="#how">كيف تطلب</a></li><li><a href="#features">مميزاتنا</a></li></ul>
+    </div>
+    <div class="footer-col reveal" style="transition-delay:.2s">
+      <h5>تواصل معنا</h5>
+      <ul><li><a href="https://wa.me/201150782006">واتساب: 01150782006</a></li><li><a href="#cats">اطلب أونلاين</a></li></ul>
+    </div>
+  </div>
+  <div class="footer-bottom">جميع الحقوق محفوظة © شهرزاد للحلويات 2024 — صُنع بـ ❤</div>
+</footer>
+
+<!-- CART FLOAT -->
+<button class="cart-float" onclick="openCart()">🛒<span class="cart-dot" id="cartDot">0</span></button>
+
+<!-- OVERLAY + SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-head"><h3>🛒 سلة الطلب</h3><button class="cart-close" onclick="closeCart()">✕</button></div>
+  <div class="cart-body" id="cartBody"><div class="cart-empty"><div class="ei">🛒</div><p>السلة فاضية</p><p style="font-size:.8rem;margin-top:.4rem">أضف حلوياتك المفضلة!</p></div></div>
+  <div class="cart-foot">
+    <div class="cust-form" id="custForm" style="display:none">
+      <input type="text" id="custName" placeholder="اسمك" />
+      <input type="text" id="custAddr" placeholder="عنوانك" />
+      <input type="text" id="custNote" placeholder="ملاحظات (اختياري)" />
+    </div>
+    <div class="cart-total-row"><span>الإجمالي:</span><span class="t-price" id="cartTotal">0 جنيه</span></div>
+    <button class="wa-btn" onclick="sendWA()">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      اطلب على واتساب
+    </button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
